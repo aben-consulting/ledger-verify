@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ledger-verify"
+version = "0.1.0"
+description = "A tiny hash-chained append-only log, a verifier that names the first broken entry, and a crypto-shredding demo."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Áben Consulting Kft.", email = "info@aben.ch" }]
+classifiers = ["Programming Language :: Python :: 3", "Topic :: Security", "Topic :: System :: Logging"]
+keywords = ["audit-log", "hash-chain", "tamper-evident", "gdpr", "crypto-shredding"]
+dependencies = []
+
+[project.optional-dependencies]
+shred = ["cryptography>=41"]
+test = ["pytest", "cryptography>=41"]
+
+[project.scripts]
+ledger-verify = "ledgerverify.cli:main"
+
+[project.urls]
+Homepage = "https://aben.ch"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
