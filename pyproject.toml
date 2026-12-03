@@ -5,13 +5,28 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "ledger-verify"
 version = "0.1.0"
-description = "A tiny hash-chained append-only log, a verifier that names the first broken entry, and a crypto-shredding demo."
+description = "Tamper-evident hash-chain audit trail verifier: a tiny hash-chained append-only log, a verifier that names the first broken entry, and a crypto-shredding demo."
 readme = "README.md"
 requires-python = ">=3.9"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
-authors = [{ name = "Áben Consulting Kft.", email = "info@aben.ch" }]
-classifiers = ["Programming Language :: Python :: 3", "Topic :: Security", "Topic :: System :: Logging"]
+authors = [{ name = "Aben Consulting", email = "info@aben.ch" }]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: System :: Logging",
+]
 keywords = ["audit-log", "hash-chain", "tamper-evident", "gdpr", "crypto-shredding"]
 dependencies = []
 
@@ -23,7 +38,9 @@ test = ["pytest", "cryptography>=41"]
 ledger-verify = "ledgerverify.cli:main"
 
 [project.urls]
-Homepage = "https://aben.ch"
+Homepage = "https://aben.ch/notes/tamper-evident-audit-trails/"
+Source = "https://github.com/aben-consulting/ledger-verify"
+Issues = "https://github.com/aben-consulting/ledger-verify/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]

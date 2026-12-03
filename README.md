@@ -1,5 +1,9 @@
 # ledger-verify
 
+[![PyPI](https://img.shields.io/pypi/v/ledger-verify.svg)](https://pypi.org/project/ledger-verify/)
+[![Python versions](https://img.shields.io/pypi/pyversions/ledger-verify.svg)](https://pypi.org/project/ledger-verify/)
+[![License](https://img.shields.io/pypi/l/ledger-verify.svg)](https://github.com/aben-consulting/ledger-verify/blob/main/LICENSE)
+
 A tiny, dependency-free **hash-chained append-only log**, a **verifier that names the first broken entry**, and a **crypto-shredding demo** for GDPR-style erasure. Under 200 lines of library code.
 
 It is a teaching/reference implementation of a general pattern, not a production audit system.
@@ -15,13 +19,22 @@ tail removed, with anchor: verifies -> False (head differs from the anchored hea
 ## Install and run
 
 ```sh
+pip install ledger-verify
+# or: pip install "ledger-verify[shred]"   # adds cryptography for the erasure demo
+ledger-verify demo
+```
+
+From a checkout:
+
+```sh
 git clone https://github.com/aben-consulting/ledger-verify.git && cd ledger-verify
-pip install -e ".[shred]"      # [shred] adds `cryptography` for the erasure demo
+pip install -e ".[shred]"
 ledger-verify demo
 python examples/audit_demo.py
 pytest -q                      # pip install -e ".[test]" first
 ```
-Python 3.9+. The core (`ledgerverify.chain`) has no dependencies.
+
+Python 3.9+. The core (`ledgerverify.chain`) has no dependencies. Package page: [pypi.org/project/ledger-verify](https://pypi.org/project/ledger-verify/).
 
 ## How it works
 
